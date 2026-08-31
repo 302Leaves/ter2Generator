@@ -18,6 +18,7 @@
 
 ## 如何使用
 先安装 **.NET 10.0 Desktop Runtime** 与 **Microsoft Visual C++ Redistributable (x64)**
+
 下载Release版后，双击 Viewer.exe 即可打开GUI界面使用
 
 ```plaintext
