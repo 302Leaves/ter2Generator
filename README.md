@@ -1,9 +1,7 @@
 # Ter2Generator
----
 地形随机生成与查看工具
 
 ## 简介
----
 
 **Ter2Generator** 是一款使用 C# 开发的随机生成地形项目，并配备了 WPF 窗体用于显示地形热力图与统计信息。
 
@@ -19,7 +17,6 @@
     - **Microsoft Visual C++ Redistributable (x64)**（[下载地址](https://aka.ms/vc14/vc_redist.x64.exe)）
 
 ## 如何使用
----
 先安装 **.NET 10.0 Desktop Runtime** 与 **Microsoft Visual C++ Redistributable (x64)**
 下载Release版后，双击 Viewer.exe 即可打开GUI界面使用
 
@@ -34,7 +31,6 @@ Ter2Generator/
 ```
 
 ## 在其他项目中调用 Ter2Generator.dll
----
 
 `Ter2Generator.dll` 是纯 .NET 类库（无 NuGet 依赖），使用时依赖`ProcedularWorlds.dll`，可在其他 .NET 项目中直接引用来生成地形、读写 ter2 文件。
 
