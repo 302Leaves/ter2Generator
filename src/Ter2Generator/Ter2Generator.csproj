@@ -19,11 +19,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- ProceduralWorlds 原生库（x64），直接复制到输出根目录，
+    <!-- ProceduralWorlds 原生库（x64），链接源码，复制dll
          保证 DllImport("ProcedularWorlds") 按标准路径解析 -->
-    <None Include="Native\ProcedularWorlds.dll" Link="ProcedularWorlds.dll">
+    <None Include="..\..\3rdparty\ProceduralWorlds\native\ProcedularWorlds.dll">
+      <Link>ProcedularWorlds.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <Compile Include="..\..\3rdparty\ProceduralWorlds\csharpsrc\**\*.cs">
+      <Link>3rdparty\ProceduralWorlds\csharpsrc\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
   </ItemGroup>
 
 </Project>

@@ -3,7 +3,7 @@ using System;
 
 namespace that
 {
-    public class SuccessPredicate : IDisposable
+    public class SuccessPredicate
     {
         [DllImport(ProcedularWorldsDll.DLL_NAME)]
         private static extern IntPtr SuccessPredicate_Create(Func<float, float, bool> predicate);
@@ -16,12 +16,6 @@ namespace that
         public SuccessPredicate(Func<float, float, bool> predicate)
         {
             Native = SuccessPredicate_Create(predicate);
-        }
-
-        public void Dispose()
-        {
-            SuccessPredicate_Destroy(Native);
-            GC.SuppressFinalize(this);
         }
 
         ~SuccessPredicate()

@@ -3,7 +3,7 @@ using System;
 
 namespace that
 {
-    public class Generator : IDisposable
+    public class Generator
     {
         [DllImport(ProcedularWorldsDll.DLL_NAME)]
         private static extern IntPtr Generator_Create();
@@ -39,12 +39,6 @@ namespace that
         public Generator()
         {
             Native = Generator_Create();
-        }
-
-        public void Dispose()
-        {
-            Generator_Destroy(Native);
-            GC.SuppressFinalize(this);
         }
 
         ~Generator()

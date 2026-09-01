@@ -3,7 +3,7 @@ using System;
 
 namespace that
 {
-    public class NoiseMap : IDisposable
+    public class NoiseMap
     {
         [DllImport(ProcedularWorldsDll.DLL_NAME)]
         private static extern IntPtr NoiseMap_Create();
@@ -35,12 +35,6 @@ namespace that
         public NoiseMap()
         {
             Native = NoiseMap_Create();
-        }
-
-        public void Dispose()
-        {
-            NoiseMap_Destroy(Native);
-            GC.SuppressFinalize(this);
         }
 
         ~NoiseMap()

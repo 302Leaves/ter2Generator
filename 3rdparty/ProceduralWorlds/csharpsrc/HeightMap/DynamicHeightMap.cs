@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace that
 {
-    public class DynamicHeightMap : HeightMap, IDisposable
+    public class DynamicHeightMap : HeightMap
     {
 
         [DllImport(ProcedularWorldsDll.DLL_NAME)]
@@ -14,12 +14,6 @@ namespace that
 
         public DynamicHeightMap() : base(HeightMap_Create())
         {
-        }
-
-        public void Dispose()
-        {
-            HeightMap_Destroy(Native);
-            GC.SuppressFinalize(this);
         }
 
         ~DynamicHeightMap()

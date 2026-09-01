@@ -43,7 +43,7 @@ public static class TerrainGenerator
         if (elevationRange < 0)
             throw new ArgumentOutOfRangeException(nameof(elevationRange), "起伏幅度不能为负数。");
 
-        using var generator = new Generator();
+        var generator = new Generator();
 
         // 使用默认地形预设：多层柏林噪声叠加，形成自然起伏。
         Presets.CreateDefaultTerrain(generator, seed, mapZoom);

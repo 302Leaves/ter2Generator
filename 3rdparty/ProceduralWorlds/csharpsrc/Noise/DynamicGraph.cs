@@ -3,7 +3,7 @@ using System;
 
 namespace that
 {
-    public class DynamicGraph : Graph, IDisposable
+    public class DynamicGraph : Graph
     {
         [DllImport(ProcedularWorldsDll.DLL_NAME)]
         private static extern IntPtr Graph_Create();
@@ -13,12 +13,6 @@ namespace that
 
         public DynamicGraph() : base(Graph_Create())
         {
-        }
-
-        public void Dispose()
-        {
-            Graph_Destroy(_native);
-            GC.SuppressFinalize(this);
         }
 
         ~DynamicGraph()
